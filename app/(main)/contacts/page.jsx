@@ -34,6 +34,9 @@ export default function ContactsPage() {
       router.replace(url.pathname + url.search);
     }
   }, [searchParams, router]);
+  // why here router as dependency?
+  // The router object is included as a dependency to ensure that the effect runs correctly when the router changes.
+  // In Next.js, the router object can change when navigating between pages, so including it as a dependency ensures that the effect is aware of any changes to the routing context.
 
   if (isLoading) {
     return (
