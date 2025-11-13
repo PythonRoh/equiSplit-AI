@@ -13,7 +13,7 @@ export const getAllContacts = query({
 
     /* ── personal expenses where YOU are the payer ─────────────────────── */
     const expensesYouPaid = await ctx.db
-      .query("expenses")
+      .query("expenses") // query on "expenses" table
       .withIndex("by_user_and_group", (q) =>
         q.eq("paidByUserId", currentUser._id).eq("groupId", undefined)
       )
@@ -54,7 +54,7 @@ export const getAllContacts = query({
               name: u.name,
               email: u.email,
               imageUrl: u.imageUrl,
-              type: "user",
+              type: "user", // Add a type marker to distinguish from groups
             }
           : null;
       })

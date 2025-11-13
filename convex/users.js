@@ -5,6 +5,7 @@ import { internal } from "./_generated/api";
 export const store = mutation({
   args: {},
   handler: async (ctx) => {
+    // user clerk to get user identity
     const identity = await ctx.auth.getUserIdentity();
     if (!identity) {
       throw new Error("Called storeUser without authentication present");
